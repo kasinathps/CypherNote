@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CypherNote</string>
+    <string name="no_notes">No notes yet.\nTap + to create one.</string>
+    <string name="delete_note">Delete</string>
+    <string name="note_saved">Note saved</string>
+    <string name="untitled_note">Untitled</string>
+    <string name="backup">Backup</string>
+    <string name="restore">Restore</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Shield -->
+    <path
+        android:fillColor="#16213E"
+        android:pathData="M24,4L40,10L40,22C40,32 34,38 24,42C14,38 8,32 8,22L8,10Z" />
+    <!-- Keyhole -->
+    <path
+        android:fillColor="#E94560"
+        android:pathData="M24,16C27.3,16 30,18.7 30,22C30,24.5 28.4,26.6 26.2,27.4L28,34L20,34L21.8,27.4C19.6,26.6 18,24.5 18,22C18,18.7 20.7,16 24,16Z" />
+</vector>
