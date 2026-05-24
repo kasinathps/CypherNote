@@ -43,16 +43,24 @@ class NoteAdapter(
         if (note.hasPassword) {
             val decrypted = decryptedContent(note)
             if (decrypted != null) {
-                holder.textPreview.text = decrypted.ifBlank { "No content" }
+                holder.textPreview.visibility = View.GONE
+                holder.textExpanded.visibility = View.VISIBLE
+                holder.textExpanded.text = decrypted.ifBlank { "No content" }
+                holder.imageLock.setImageResource(android.R.drawable.ic_lock_lock)
             } else {
+                holder.textPreview.visibility = View.VISIBLE
+                holder.textExpanded.visibility = View.GONE
                 holder.textPreview.text = note.content
+                holder.imageLock.setImageResource(android.R.drawable.ic_lock_lock)
             }
             holder.imageLock.visibility = View.VISIBLE
         } else {
+            holder.textPreview.visibility = View.VISIBLE
+            holder.textExpanded.visibility = View.GONE
             holder.textPreview.text = note.content.ifBlank { "No content" }
             holder.imageLock.visibility = View.GONE
         }
-        holder.textPreview.setTextColor(holder.textPreview.context.getColor(R.color.text_secondary))
+
         holder.textDate.text = holder.dateFormat.format(Date(note.createdAt))
     }
 
@@ -61,6 +69,7 @@ class NoteAdapter(
     class NoteViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val textTitle: TextView = itemView.findViewById(R.id.textTitle)
         val textPreview: TextView = itemView.findViewById(R.id.textPreview)
+        val textExpanded: TextView = itemView.findViewById(R.id.textExpanded)
         val textDate: TextView = itemView.findViewById(R.id.textDate)
         val imageLock: ImageView = itemView.findViewById(R.id.imageLock)
         val dateFormat = SimpleDateFormat("MMM dd, yyyy hh:mm a", Locale.getDefault())
